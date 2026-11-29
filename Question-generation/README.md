@@ -147,7 +147,7 @@ python run.py split
 python run.py bank                               # -> work/bank.jsonl
 ```
 
-`import-examples` also accepts `../Question-bank/pharmacist-written/questions.jsonl` directly.
+`import-examples` also accepts `../Question-bank/pharmacist-written/sample_pairs.jsonl` directly.
 Each step can also be run on its own (`select`, `write-gt`, `review`, `claims`) for given question
 IDs or a whole tier, and `python run.py --workers 2 ...` sets the parallelism.
 

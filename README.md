@@ -1,8 +1,8 @@
 # PGx-RAVE
 
-Code, prompts and question bank for PGx-RAVE (Route, Answer, Verify, Evolve), an agentic framework
-that answers open-ended pharmacogenomic (PGx) questions from the guidance of the Clinical
-Pharmacogenetics Implementation Consortium (CPIC).
+Code, prompts, question bank and results for PGx-RAVE (Route, Answer, Verify, Evolve), an agentic
+framework that answers open-ended pharmacogenomic (PGx) questions from the guidance of the
+Clinical Pharmacogenetics Implementation Consortium (CPIC).
 
 PGx-RAVE is a research prototype, not a clinical tool. Its answers can be wrong; any clinical use
 needs verification by a licensed pharmacist or clinician.
@@ -26,10 +26,12 @@ Route and Answer together are called PGxRoute.
 | [`Verifier/`](Verifier/) | The atomic-claim verifier: claim decomposition, the labelling and grading judges, and the scores |
 | [`Router-training/`](Router-training/) | GRPO training of the LLM routers, with rewards computed live from the PGxRoute pipelines and the Verifier (includes the modified verl it runs on) |
 | [`Question-generation/`](Question-generation/) | Code that builds a question bank: questions, GT and curated GT claims for the three tiers, cross-reviewed by two LLMs before a human check |
-| [`Question-bank/pharmacist-written/`](Question-bank/pharmacist-written/) | The 12 hard question-answer pairs written by pharmacists (question IDs 0–11) |
+| [`Question-bank/pharmacist-written/`](Question-bank/pharmacist-written/) | The 12 hard questions with IDs 0–11: ten written by pharmacists and the two that replaced the pharmacists' other pairs, each with its GT answer and GT claims; and the pharmacists' 12 pairs as written |
 | [`Question-bank/ai-assisted/`](Question-bank/ai-assisted/) | The other 153 questions (IDs 12–164), generated with AI assistance, each with its GT answer and GT claims |
-| [`Question-bank/folds.txt`](Question-bank/folds.txt) | The routers' two-fold cross-validation split of the 135 evaluation questions (question ID, fold) |
-| [`Frontier-baselines/`](Frontier-baselines/) | The system prompt and runner used to ask frontier models with web search the same questions |
+| [`Question-bank/gt_v2_changes.jsonl`](Question-bank/gt_v2_changes.jsonl) | The 34 corrections that make GT version 2, each with the claim before and after and its basis |
+| [`Question-bank/folds.txt`](Question-bank/folds.txt) | The text classifiers' two-fold cross-validation split of the 135 evaluation questions (question ID, fold) |
+| [`Frontier-baselines/`](Frontier-baselines/) | The system prompts and runner used to ask frontier models with web search the same questions |
+| [`Results/`](Results/) | The verifier's per-claim labels and per-question scores of the pipelines and frontier models, the routers' decisions, and the frontier models' answers |
 
 Each code folder has its own README, requirements and licence. PGxRoute and the Verifier run on
 their own; the other folders build on them:
@@ -51,7 +53,8 @@ The bank has 165 English questions, 55 per tier. Tiers are defined by where the 
 
 Thirty questions (10 per tier) were used to tune the pipeline prompts and test basic routing
 methods. The remaining 135 (45 per tier) are the evaluation set; after decomposition, they hold
-2,040 GT claims.
+2,040 GT claims (2,026 in GT version 2, which corrects the claims of 10 questions after an audit;
+the scores reported in the paper use the original claims, and the bank keeps both).
 
 We built the bank with three licensed pharmacists experienced in interpreting CPIC guidelines.
 They defined with us the principles for a question-answer pair (the elements a question must
@@ -65,9 +68,12 @@ the CPIC guidelines and drug information.
   discussion between two LLMs.
 
 LLMs cross-reviewed each new question, and the non-pharmacist authors then checked every item
-word by word. Apart from the 12 pharmacist-written pairs, no question or GT has yet been reviewed
-by a pharmacist. [`Question-generation/`](Question-generation/) is the code for building questions
-and GT this way.
+word by word. Ten of the pharmacists' 12 pairs are in the bank; the other two were replaced by
+AI-assisted questions (IDs 0 and 4). A pharmacist has reviewed these two and two more AI-assisted
+hard questions (50 and 68), and the review of the other AI-assisted hard questions is in
+progress; no other AI-assisted question or GT has yet been reviewed by a pharmacist. Each
+question's `validation_status` in the bank records this.
+[`Question-generation/`](Question-generation/) is the code for building questions and GT this way.
 
 ## Models and services
 
@@ -100,13 +106,14 @@ python Verifier/run.py --input items.jsonl --out results/
 ```
 
 `items.jsonl` holds `{"question_id", "question", "answer", "gt_claims"}` per line (see
-`Verifier/README.md`); the bank's questions and GT claims are in `Question-bank/ai-assisted/`.
+`Verifier/README.md`); the bank's questions and GT claims are in `Question-bank/`.
 
 ## Not included
 
-Apart from the question-answer pairs in `Question-bank/`, this repository holds code and prompts
-only: no model outputs or scores, and no trained routers. `PGxRoute/` and `Router-training/`
-describe how to train your own.
+Besides code and prompts, this repository holds the question bank (`Question-bank/`) and, in
+`Results/`, the verifier's labels and scores, the routers' decisions and the frontier models'
+answers. It holds no trained routers; `PGxRoute/` and `Router-training/` describe how to train
+your own.
 
 **Retrieval corpus.** The Full pipeline retrieves from a text corpus built once, offline, from
 CPIC guideline articles and their supplements. The corpus is not included, for two reasons:
@@ -132,7 +139,8 @@ Question-generation, and the live reward in Router-training. These parts work wi
 ## Licence
 
 The code and prompts in every folder are under the Apache License 2.0 (each folder's `LICENSE`).
-The question-answer pairs in `Question-bank/` are under CC BY 4.0 (the `LICENSE` in each of its
-folders). The verl code in `Router-training/verl/` keeps its Apache 2.0 licence and `NOTICE`. CPIC
-API content is CC0 1.0. The models and APIs keep their own licences and terms. The code, prompts
-and question-answer pairs we release are for research use, not clinical decisions.
+The question-answer pairs in `Question-bank/` and the files in `Results/` are under CC BY 4.0 (the
+`LICENSE` in each of these folders). The verl code in `Router-training/verl/` keeps its Apache 2.0
+licence and `NOTICE`. CPIC API content is CC0 1.0. The models and APIs keep their own licences and
+terms. The code, prompts and question-answer pairs we release are for research use, not clinical
+decisions.
