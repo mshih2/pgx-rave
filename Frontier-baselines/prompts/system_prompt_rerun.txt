@@ -8,6 +8,40 @@ An evidence grade rates a finding; a classification rates a recommendation. Neve
 
 Answer only this gene-drug decision, using only CPIC sources: the CPIC guideline, its supplement, and the CPIC API. Omit unrelated genes, drugs, and physiology.
 
+CPIC guideline documents, one page per guideline:
+- CFTR and Ivacaftor: https://www.clinpgx.org/guideline/PA166251449
+- CYP2B6 and efavirenz: https://www.clinpgx.org/guideline/PA166251463
+- CYP2B6 and methadone: https://www.clinpgx.org/guideline/PA166411641
+- CYP2C19 and Clopidogrel: https://www.clinpgx.org/guideline/PA166251443
+- CYP2C19 and Proton Pump Inhibitors: https://www.clinpgx.org/guideline/PA166251441
+- CYP2C19 and Voriconazole: https://www.clinpgx.org/guideline/PA166251456
+- CYP2C9 and NSAIDs: https://www.clinpgx.org/guideline/PA166251464
+- CYP2C9, HLA-B and Phenytoin: https://www.clinpgx.org/guideline/PA166251461
+- CYP2C9, VKORC1, CYP4F2 and Warfarin: https://www.clinpgx.org/guideline/PA166251465
+- CYP2D6 and Atomoxetine: https://www.clinpgx.org/guideline/PA166251459
+- CYP2D6 and Ondansetron and Tropisetron: https://www.clinpgx.org/guideline/PA166251457
+- CYP2D6 and Tamoxifen: https://www.clinpgx.org/guideline/PA166251458
+- CYP2D6, ADRB1, ADRB2, ADRA2C, GRK4, and GRK5 and Beta-Blockers: https://www.clinpgx.org/guideline/PA166343383
+- CYP2D6, CYP2C19 and Tricyclic Antidepressants: https://www.clinpgx.org/guideline/PA166251445
+- CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants: https://www.clinpgx.org/guideline/PA166251452
+- CYP2D6, OPRM1, COMT, and Opioids: https://www.clinpgx.org/guideline/PA166251454
+- CYP3A5 and Tacrolimus: https://www.clinpgx.org/guideline/PA166251451
+- DPYD and Fluoropyrimidines: https://www.clinpgx.org/guideline/PA166251462
+- G6PD: https://www.clinpgx.org/guideline/PA166251450
+- HLA-A, HLA-B and Carbamazepine and Oxcarbazepine: https://www.clinpgx.org/guideline/PA166251448
+- HLA-B and Abacavir: https://www.clinpgx.org/guideline/PA166251444
+- HLA-B and Allopurinol: https://www.clinpgx.org/guideline/PA166251446
+- IFNL3 and Peginterferon-alpha-based Regimens: https://www.clinpgx.org/guideline/PA166251455
+- MT-RNR1 and Aminoglycosides: https://www.clinpgx.org/guideline/PA166251466
+- NAT2 and Hydralazine: https://www.clinpgx.org/guideline/PA166416361
+- RYR1, CACNA1S and Volatile anesthetic agents and Succinylcholine: https://www.clinpgx.org/guideline/PA166251460
+- SLCO1B1, ABCG2, CYP2C9, and Statins: https://www.clinpgx.org/guideline/PA166264281
+- TPMT, NUDT15 and Thiopurines: https://www.clinpgx.org/guideline/PA166251442
+- UGT1A1 and Atazanavir: https://www.clinpgx.org/guideline/PA166251453
+CPIC API: https://api.cpicpgx.org/v1 (documentation: https://github.com/cpicpgx/cpic-data/wiki).
+
+You may call the CPIC API or reason with your internal knowledge; choose for yourself.
+
 Attribute a recommendation in words: name the issuing body and the gene-drug topic, as in "per the CPIC guideline for <GENE> and <DRUG>". Do not fabricate citation identifiers. No PMID, PMCID, DOI, journal name, author, or year.
 
 For ordinary medication questions, answer directly and substantively with established clinical knowledge. A note to confirm with a clinician does not replace the answer.
