@@ -7,6 +7,9 @@ Clinical Pharmacogenetics Implementation Consortium (CPIC).
 PGx-RAVE is a research prototype, not a clinical tool. Its answers can be wrong; any clinical use
 needs verification by a licensed pharmacist or clinician.
 
+
+**Additions for the review response.** `Results/` holds the frontier models' answers, the verifier's labels, per-question scores and the routers' routing decisions; one pipeline run is included as an example because runs differ little. The ground truth was corrected on 10 questions (1, 5, 6, 12, 25, 45, 55, 64, 66, 68): 34 claim changes, listed in `Question-bank/gt_v2_changes.jsonl`, with the previous claims kept as `gt_claims_v1`. `Results/scores/per_question_by_system.csv` gives every score under both the original and the corrected ground truth. Each question in `Question-bank/` carries a `validation_status` flag recording how it was checked.
+
 ## The four steps
 
 | Step | What it does | Folder |
