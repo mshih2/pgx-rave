@@ -10,8 +10,6 @@ frontier models' answers on the 135 evaluation questions of the question bank
 | `verifier-labels/frontier-paper/<model>.jsonl` | the frontier models' answers reported in the paper, claim by claim |
 | `verifier-labels/frontier-rerun/<model>.jsonl` | the frontier models' rerun answers (CPIC-links prompt), claim by claim |
 | `verifier-labels/gt-v2-rescoring/<answer set>_<system>.jsonl` | the 10 questions whose GT claims were corrected, scored again with both GT versions |
-| `scores/per_question.csv` | P, R and F1.5 of every record above |
-| `scores/per_question_by_system.csv` | each pipeline's, router's and frontier model's score on each question, with the original and with the corrected GT claims |
 | `routing/decisions.csv` | the pipeline each of the nine routers picked for each question, and the question's fold |
 | `frontier-answers/paper/<model>.jsonl` | the frontier models' answers reported in the paper |
 | `frontier-answers/rerun/<model>.jsonl` | the frontier models' rerun answers |
@@ -89,13 +87,8 @@ The scores follow `../Verifier`:
 
 ## Scores
 
-`scores/per_question.csv` holds one row per record: the fields above without the claim lists.
-
 A router's score on a question is the score of the pipeline it picked (`routing/decisions.csv`),
 and 0 where it sent a common question to API-only or Full.
-
-`scores/per_question_by_system.csv` holds one row per system and question, so that a result is
-the mean of a column over the questions of interest:
 
 | Column | Content |
 |---|---|
