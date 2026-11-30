@@ -1,9 +1,7 @@
 """The question bank: pharmacist example pairs in, human check sheets out, bank and split.
 
   import_examples  pharmacist-written pairs (JSONL of {"question", "answer"}) -> hard questions
-                   with source "pharmacist"; their answers are kept as GT and go through claims.
-                   A question-bank file works too: `ground_truth` is the answer, and only the
-                   rows whose `validation_status` is "pharmacist-written" are taken
+                   with source "pharmacist"; their answers are kept as GT and go through claims
   sheet            one Markdown sheet per tier for the authors' word-by-word check
   mark_checked     record that a question, its GT and its claims were checked by hand
   split            tuning / evaluation split and two folds of the evaluation questions
@@ -26,9 +24,7 @@ COMMON_TUNING_CATEGORIES = 5
 
 def import_examples(path):
     made = []
-    rows = [r for r in files.read_jsonl(path)
-            if r.get("validation_status", "pharmacist-written") == "pharmacist-written"]
-    for i, row in enumerate(rows, 1):
+    for i, row in enumerate(files.read_jsonl(path), 1):
         qid = row.get("qid") or f"p{i:02d}"
         section = cpic.cpic_section(row["question"])
         q = {"qid": qid, "tier": "hard", "source": "pharmacist", "stage": "reviewed",
@@ -36,8 +32,7 @@ def import_examples(path):
              "drugs": section["drugs"]}
         files.write_json(files.qdir(qid) / "question.json", q)
         files.write_json(files.qdir(qid) / "section.json", section)
-        answer = row.get("answer") or row["ground_truth"]
-        files.write_text(files.qdir(qid) / "gt.md", answer.strip())
+        files.write_text(files.qdir(qid) / "gt.md", row["answer"].strip())
         made.append(qid)
     log.info("%d example pairs imported", len(made))
     return made

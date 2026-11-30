@@ -9,13 +9,12 @@ question must state, the facets an answer must cover and the answer format) and 
 sample pairs themselves, questions and answers, from the CPIC guidelines and drug information.
 They were informed of the planned data release and consented.
 
-- **Ten of the pharmacists' questions are in the bank**, unchanged (IDs 1–3 and 5–11;
-  `validation_status` `pharmacist-written`).
+- **Ten of the pharmacists' questions are in the bank**, unchanged (IDs 1–3 and 5–11).
 - **Two pairs were replaced** because they fall outside the CPIC sources the bank is built on:
   the warfarin pair (CPIC's warfarin guidance is a dosing algorithm) and the irinotecan pair
   (CPIC has no irinotecan guideline). Questions 0 and 4 are their replacements. They were
   generated with AI assistance, like the questions in `../ai-assisted`, and reviewed by a
-  pharmacist (`pharmacist-reviewed`).
+  pharmacist.
 
 For scoring, each GT was decomposed into claims and the claims curated like those of the other
 questions (`../../Question-generation`).
@@ -34,7 +33,6 @@ the format of `../ai-assisted/questions.jsonl`:
 | `question_id` | 0 to 11 (the questions in `../ai-assisted` are numbered from 12) |
 | `tier` | `hard` |
 | `split` | `evaluation` or `tuning` |
-| `validation_status` | `pharmacist-written` (1–3, 5–11) or `pharmacist-reviewed` (0, 4); the four values are defined in `../ai-assisted/README.md` |
 | `question` | the question text |
 | `ground_truth` | the GT answer |
 | `gt_claims` | the curated GT claims, version 2 |
@@ -47,9 +45,9 @@ folder and changed claims of questions 1, 5 and 6. `gt_claims` holds the correct
 not edited; where it differs from `gt_claims`, the claims are the corrected text.
 
 Each GT follows the same format: step-by-step reasoning, the key data points and their sources,
-and a final answer. `questions.jsonl` can be passed directly to
-`python run.py import-examples` in `../../Question-generation`, which takes the questions marked
-`pharmacist-written` as the example pairs for generating questions.
+and a final answer. To use the pharmacists' questions as the example pairs of
+`../../Question-generation`, write questions 1–3 and 5–11 as `{"question", "answer"}` lines, with
+`ground_truth` as the answer, and pass the file to `python run.py import-examples`.
 
 ## Use
 

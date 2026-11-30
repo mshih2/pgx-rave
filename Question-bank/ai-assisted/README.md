@@ -59,16 +59,8 @@ An LLM-assisted audit (2026-11-28) checked the GT claims of the 30 questions who
 more than one gene, one claim at a time, against the CPIC guideline, supplement and API text: 754
 claims in all, 584 of them in the 25 audited questions of this folder.
 
-Each question's `validation_status` gives the first of these that applies:
-
-| `validation_status` | Meaning | Questions in the bank | In this folder |
-|---|---|---|---|
-| `pharmacist-written` | the question was written by pharmacists | 10 | 0 |
-| `pharmacist-reviewed` | generated with AI assistance; the question and GT were reviewed by a pharmacist | 4 | 2 |
-| `LLM-audited` | generated with AI assistance; the GT claims were checked against the CPIC sources in the audit | 24 | 24 |
-| `unverified` | generated with AI assistance and checked as described above, with no pharmacist review and no claim-level audit | 127 | 127 |
-
-The audit also covered six questions listed under the first two statuses (0, 1, 4, 5, 6 and 68).
+The audited questions are 12, 15, 16, 17, 19, 20, 21, 24, 25, 26, 27, 44, 45, 54, 55, 56, 57, 62,
+64, 66, 68, 71, 74, 79 and 163 in this folder, and 0, 1, 4, 5 and 6 in `../pharmacist-written`.
 
 ## GT versions
 
@@ -93,7 +85,6 @@ CPIC source.
 | `question_id` | the question's number in the full bank (12 to 164) |
 | `tier` | `hard`, `intermediate` or `common` |
 | `split` | `evaluation` or `tuning` |
-| `validation_status` | `pharmacist-reviewed`, `LLM-audited` or `unverified` (see Validation) |
 | `question` | the question text |
 | `ground_truth` | the GT answer |
 | `gt_claims` | the curated GT claims, version 2 |

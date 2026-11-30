@@ -71,8 +71,7 @@ LLMs cross-reviewed each new question, and the non-pharmacist authors then check
 word by word. Ten of the pharmacists' 12 questions are in the bank; the other two pairs were
 replaced by AI-assisted questions (IDs 0 and 4). A pharmacist has reviewed these two and two more
 AI-assisted hard questions (50 and 68), and the review of the other AI-assisted hard questions is
-in progress; no other AI-assisted question or GT has yet been reviewed by a pharmacist. Each
-question's `validation_status` in the bank records this.
+in progress; no other AI-assisted question or GT has yet been reviewed by a pharmacist.
 [`Question-generation/`](Question-generation/) is the code for building questions and GT this way.
 
 ## Models and services
