@@ -26,7 +26,7 @@ Route and Answer together are called PGxRoute.
 | [`Verifier/`](Verifier/) | The atomic-claim verifier: claim decomposition, the labelling and grading judges, and the scores |
 | [`Router-training/`](Router-training/) | GRPO training of the LLM routers, with rewards computed live from the PGxRoute pipelines and the Verifier (includes the modified verl it runs on) |
 | [`Question-generation/`](Question-generation/) | Code that builds a question bank: questions, GT and curated GT claims for the three tiers, cross-reviewed by two LLMs before a human check |
-| [`Question-bank/pharmacist-written/`](Question-bank/pharmacist-written/) | The 12 hard questions with IDs 0–11: ten written by pharmacists and the two that replaced the pharmacists' other pairs, each with its GT answer and GT claims; and the pharmacists' 12 pairs as written |
+| [`Question-bank/pharmacist-written/`](Question-bank/pharmacist-written/) | The 12 hard questions with IDs 0–11: ten written by pharmacists and the two that replaced the pharmacists' other pairs, each with its GT answer and GT claims |
 | [`Question-bank/ai-assisted/`](Question-bank/ai-assisted/) | The other 153 questions (IDs 12–164), generated with AI assistance, each with its GT answer and GT claims |
 | [`Question-bank/gt_v2_changes.jsonl`](Question-bank/gt_v2_changes.jsonl) | The 34 corrections that make GT version 2, each with the claim before and after and its basis |
 | [`Question-bank/folds.txt`](Question-bank/folds.txt) | The text classifiers' two-fold cross-validation split of the 135 evaluation questions (question ID, fold) |
@@ -68,10 +68,11 @@ the CPIC guidelines and drug information.
   discussion between two LLMs.
 
 LLMs cross-reviewed each new question, and the non-pharmacist authors then checked every item
-word by word. Ten of the pharmacists' 12 pairs are in the bank; the other two were replaced by
-AI-assisted questions (IDs 0 and 4). A pharmacist has reviewed these two and two more AI-assisted
-hard questions (50 and 68), and the review of the other AI-assisted hard questions is in
-progress; no other AI-assisted question or GT has yet been reviewed by a pharmacist. Each
+word by word. Ten of the pharmacists' 12 questions are in the bank; their GT is the pharmacists'
+answer rewritten against the CPIC sources with LLM assistance. The other two pairs were replaced
+by AI-assisted questions (IDs 0 and 4). A pharmacist has reviewed these two and two more
+AI-assisted hard questions (50 and 68), and the review of the other AI-assisted hard questions is
+in progress; no other AI-assisted question or GT has yet been reviewed by a pharmacist. Each
 question's `validation_status` in the bank records this.
 [`Question-generation/`](Question-generation/) is the code for building questions and GT this way.
 

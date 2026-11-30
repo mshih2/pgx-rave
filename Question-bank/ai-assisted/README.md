@@ -63,7 +63,7 @@ Each question's `validation_status` gives the first of these that applies:
 
 | `validation_status` | Meaning | Questions in the bank | In this folder |
 |---|---|---|---|
-| `pharmacist-written` | the question and the answer its GT was built from were written by pharmacists | 10 | 0 |
+| `pharmacist-written` | the question was written by pharmacists; the GT is their answer rewritten against the CPIC sources with LLM assistance | 10 | 0 |
 | `pharmacist-reviewed` | generated with AI assistance; the question and GT were reviewed by a pharmacist | 4 | 2 |
 | `LLM-audited` | generated with AI assistance; the GT claims were checked against the CPIC sources in the audit | 24 | 24 |
 | `unverified` | generated with AI assistance and checked as described above, with no pharmacist review and no claim-level audit | 127 | 127 |
