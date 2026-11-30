@@ -18,10 +18,12 @@ frontier models' answers on the 135 evaluation questions of the question bank
 
 ## What was scored
 
-**Pipelines.** `api_only`, `reasoning_only` and `full` (the names used in `../PGxRoute`), one
-end-to-end run (`run` = `r1`). Reasoning-only answered all 135 questions. API-only and Full
-answered the 90 hard and intermediate questions; they have no record for the 45 common questions,
-where their score is counted as 0. The pipelines' answers appear as their decomposed claims.
+**Pipelines.** `api_only`, `reasoning_only` and `full` (the names used in `../PGxRoute`). The
+pipelines were run end to end repeatedly. The runs' results differ little (a pipeline's mean F1.5
+on a tier varies by 1.2 to 4.1 points between runs), so this folder holds one run as an example
+(`run` = `r1`). Reasoning-only answered all 135 questions. API-only and Full answered the 90 hard
+and intermediate questions; they have no record for the 45 common questions, where their score is
+counted as 0. The pipelines' answers appear as their decomposed claims.
 
 **Frontier models, paper runs.** GPT-5.4, GPT-5.6-sol, Gemini-3.8-flash and
 Gemini-3.1-pro-preview, asked with `../Frontier-baselines/prompts/system_prompt_paper.txt`. Each
