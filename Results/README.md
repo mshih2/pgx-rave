@@ -11,6 +11,7 @@ frontier models' answers on the 135 evaluation questions of the question bank
 | `verifier-labels/frontier-rerun/<model>.jsonl` | the frontier models' rerun answers (CPIC-links prompt), claim by claim |
 | `verifier-labels/gt-v2-rescoring/<answer set>_<system>.jsonl` | the 10 questions whose GT claims were corrected, scored again with both GT versions |
 | `scores/per_question.csv` | P, R and F1.5 of every record above |
+| `scores/per_question_by_system.csv` | each pipeline's, router's and frontier model's score on each question, with the original and with the corrected GT claims |
 | `routing/decisions.csv` | the pipeline each of the nine routers picked for each question, and the question's fold |
 | `frontier-answers/paper/<model>.jsonl` | the frontier models' answers reported in the paper |
 | `frontier-answers/rerun/<model>.jsonl` | the frontier models' rerun answers |
@@ -90,6 +91,24 @@ The scores follow `../Verifier`:
 
 A router's score on a question is the score of the pipeline it picked (`routing/decisions.csv`),
 and 0 where it sent a common question to API-only or Full.
+
+`scores/per_question_by_system.csv` holds one row per system and question, so that a result is
+the mean of a column over the questions of interest:
+
+| Column | Content |
+|---|---|
+| `answer_set` | `paper` or `rerun` |
+| `kind`, `system` | `pipeline`, `router` (the nine routers of `routing/decisions.csv`) or `frontier`, and its name |
+| `question_id`, `tier` | as in the question bank |
+| `n_answers` | the number of scored answers behind the row; 0 where API-only or Full gave no answer to a common question (score 0) |
+| `P_gt_v1`, `R_gt_v1`, `F1.5_gt_v1` | the score with the original GT claims: the mean over the system's answers to the question |
+| `P_gt_v2`, `R_gt_v2`, `F1.5_gt_v2` | the score with the corrected GT claims |
+
+For the 10 questions whose claims were corrected, the corrected score is the original score plus
+the difference between the two scorings of 2026-11-28 (`v2` minus the `v1` control), so that it
+changes only by what the correction changes and not by the variation between two scorings of the
+same answer. For every other question the two scores are the same. A frontier model has no row for
+a question it gave no answer to.
 
 ## Routing decisions
 

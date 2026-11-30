@@ -24,7 +24,7 @@ pipeline. So every fact in a PGx GT is one the pipelines can be given.
 
 ## Inputs
 
-- **Example pairs.** The 12 pharmacist-written pairs (`../Question-bank/pharmacist-written/`) are
+- **Example pairs.** The pharmacist-written questions (`../Question-bank/pharmacist-written/`) are
   the model for what a question states and asks, what an answer covers, its format and its
   easy-to-digest style.
 - **Construction principles** (`prompts/principles.md`), defined with the pharmacists: what a

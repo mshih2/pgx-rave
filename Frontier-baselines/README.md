@@ -39,9 +39,10 @@ The rerun prompt is the paper prompt with three changes:
 | Gemini-3.8-flash (`gemini-3.8-flash`), Gemini-3.1-pro-preview (`gemini-3.1-pro-preview`) | Gemini `generateContent` | `system_instruction` = the prompt, one user turn = the question; tools `[google_search]` (Google Search grounding); temperature 0.0 |
 
 `--max-tool-calls N` caps the number of web-search calls of a GPT model; some GPT calls in the
-paper runs and every GPT call in the reruns set it to 10. In the paper, each model answered every
-question 10 times. Claude and Grok are not among the baselines: we used them heavily in this work,
-so their answers could be favoured.
+paper runs and every GPT call in the reruns set it to 10. In the paper runs, each model answered
+every question once and a few questions several times (`../Results/README.md` lists them). Claude
+and Grok are not among the baselines: we used them heavily in this work, so their answers could be
+favoured.
 
 ## Running
 
