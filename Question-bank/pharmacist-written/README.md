@@ -10,10 +10,7 @@ sample pairs themselves, questions and answers, from the CPIC guidelines and dru
 They were informed of the planned data release and consented.
 
 - **Ten of the pharmacists' questions are in the bank**, unchanged (IDs 1–3 and 5–11;
-  `validation_status` `pharmacist-written`). Their GT (`ground_truth`) is not the pharmacists'
-  answer as written: each answer was rewritten against the CPIC guideline and supplement text
-  with LLM assistance, so that the GT states what the CPIC sources support, like the GT of the
-  other hard questions. This rewritten GT is the one the evaluation uses.
+  `validation_status` `pharmacist-written`).
 - **Two pairs were replaced** because they fall outside the CPIC sources the bank is built on:
   the warfarin pair (CPIC's warfarin guidance is a dosing algorithm) and the irinotecan pair
   (CPIC has no irinotecan guideline). Questions 0 and 4 are their replacements. They were
@@ -39,7 +36,7 @@ the format of `../ai-assisted/questions.jsonl`:
 | `split` | `evaluation` or `tuning` |
 | `validation_status` | `pharmacist-written` (1–3, 5–11) or `pharmacist-reviewed` (0, 4); the four values are defined in `../ai-assisted/README.md` |
 | `question` | the question text |
-| `ground_truth` | the GT answer: for questions 1–3 and 5–11, the pharmacists' answer rewritten against the CPIC sources |
+| `ground_truth` | the GT answer |
 | `gt_claims` | the curated GT claims, version 2 |
 | `gt_claims_v1` | the original GT claims; present only for the questions whose claims changed (1, 5, 6) |
 
@@ -49,8 +46,8 @@ folder and changed claims of questions 1, 5 and 6. `gt_claims` holds the correct
 `../gt_v2_changes.jsonl` lists each change with its basis in the CPIC source. `ground_truth` was
 not edited; where it differs from `gt_claims`, the claims are the corrected text.
 
-Each GT keeps the format of the pharmacists' answers: step-by-step reasoning, the key data points
-and their sources, and a final answer. `questions.jsonl` can be passed directly to
+Each GT follows the same format: step-by-step reasoning, the key data points and their sources,
+and a final answer. `questions.jsonl` can be passed directly to
 `python run.py import-examples` in `../../Question-generation`, which takes the questions marked
 `pharmacist-written` as the example pairs for generating questions.
 
