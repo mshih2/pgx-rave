@@ -24,7 +24,7 @@ pipeline. So every fact in a PGx GT is one the pipelines can be given.
 
 ## Inputs
 
-- **Example pairs.** The 12 pharmacist-written pairs (`../Question-bank/pharmacist-written/`) are
+- **Example pairs.** The pharmacist-written questions (`../Question-bank/pharmacist-written/`) are
   the model for what a question states and asks, what an answer covers, its format and its
   easy-to-digest style.
 - **Construction principles** (`prompts/principles.md`), defined with the pharmacists: what a
@@ -147,7 +147,8 @@ python run.py split
 python run.py bank                               # -> work/bank.jsonl
 ```
 
-`import-examples` also accepts `../Question-bank/pharmacist-written/questions.jsonl` directly.
+`import-examples` also accepts `../Question-bank/pharmacist-written/questions.jsonl` directly: it
+takes the questions marked `pharmacist-written`, with `ground_truth` as the answer.
 Each step can also be run on its own (`select`, `write-gt`, `review`, `claims`) for given question
 IDs or a whole tier, and `python run.py --workers 2 ...` sets the parallelism.
 

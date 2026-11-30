@@ -1,10 +1,12 @@
-"""Ask a frontier model with web search, using prompts/system_prompt.txt.
+"""Ask a frontier model with web search, using a system prompt from prompts/.
 
   python run.py --model gpt-5.4 --questions questions.jsonl --out answers/gpt-5.4
   python run.py --model gemini-3.8-flash --questions questions.jsonl --out answers/gemini-3.8-flash
 
 questions.jsonl: one {"question_id": ..., "question": ...} per line. The system prompt is sent as
-the system instruction and the question, unchanged, as the only user turn.
+the system instruction and the question, unchanged, as the only user turn. --prompt picks the
+prompt file (default prompts/system_prompt_paper.txt; prompts/system_prompt_rerun.txt adds the
+CPIC guideline links).
 
   gpt-*     OpenAI Responses API: reasoning effort high, tools [web_search], tool_choice auto;
             no temperature and no output cap are set. Key: OPENAI_API_KEY.
@@ -23,7 +25,8 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SYSTEM = (HERE / "prompts" / "system_prompt.txt").read_text(encoding="utf-8").rstrip()
+DEFAULT_PROMPT = HERE / "prompts" / "system_prompt_paper.txt"
+SYSTEM = ""   # set in main() from --prompt
 OPENAI_BASE = os.getenv("OPENAI_BASE_URL", "https://api.openai.com/v1").rstrip("/")
 GEMINI_BASE = os.getenv("GEMINI_BASE_URL",
                         "https://generativelanguage.googleapis.com/v1beta").rstrip("/")
@@ -95,7 +98,10 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--max-tool-calls", type=int, help="gpt-* only: cap on web-search calls")
+    ap.add_argument("--prompt", default=str(DEFAULT_PROMPT), help="system prompt file")
     args = ap.parse_args()
+    global SYSTEM
+    SYSTEM = Path(args.prompt).read_text(encoding="utf-8").rstrip()
     if args.model.startswith("gpt"):
         ask = ask_openai
     elif args.model.startswith("gemini"):
