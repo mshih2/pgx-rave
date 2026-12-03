@@ -26,8 +26,8 @@ easy-to-digest style.
 
 ## Format
 
-`questions.jsonl` holds the 12 questions as used in the evaluation and tuning, one per line, in
-the format of `../ai-assisted/questions.jsonl`:
+`questions_with_gt.jsonl` holds the 12 questions as used in the evaluation and tuning, one per line, in
+the format of `../ai-assisted/questions_with_gt.jsonl`:
 
 | Field | Content |
 |---|---|
@@ -47,7 +47,7 @@ folder and changed claims of questions 1, 5 and 6. `gt_claims` holds the correct
 not edited; where it differs from `gt_claims`, the claims are the corrected text.
 
 Each GT follows the same format: step-by-step reasoning, the key data points and their sources,
-and a final answer. `questions.jsonl` can be passed directly to
+and a final answer. `questions_with_gt.jsonl` can be passed directly to
 `python run.py import-examples` in `../../Question-generation`, which takes the questions marked
 `pharmacist-written` as the example pairs for generating questions.
 

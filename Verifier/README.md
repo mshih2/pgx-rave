@@ -90,7 +90,7 @@ python run.py --input items.jsonl --out results/
 ```
 
 To score against the bank, take `question` and `gt_claims` from
-`../Question-bank/ai-assisted/questions.jsonl`. Alternatively, give `"ground_truth": "<text>"`
+`../Question-bank/ai-assisted/questions_with_gt.jsonl`. Alternatively, give `"ground_truth": "<text>"`
 instead of `gt_claims` to have the GT decomposed with the same two passes first. The bank's GT
 claims were decomposed once this way, then curated, and are passed as `gt_claims`.
 
