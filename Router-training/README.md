@@ -83,7 +83,7 @@ python scripts/evaluate.py --bank bank.jsonl --fold 1 --router fg --model router
 
 `build_data.py` writes one file per `fold` (0 or 1); rows without a `fold` (tuning questions) go
 to `all.jsonl`. The bank written by `../Question-generation` gives each evaluation question its
-fold. For `../Question-bank/ai-assisted/questions.jsonl`, add `--folds ../Question-bank/folds.txt`,
+fold. For `../Question-bank/ai-assisted/questions_with_gt.jsonl`, add `--folds ../Question-bank/folds.txt`,
 which assigns each evaluation question its fold by question ID.
 `evaluate.py` runs route → answer → verify on held-out questions with any PGxRoute router.
 

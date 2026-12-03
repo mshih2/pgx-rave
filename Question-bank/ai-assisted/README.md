@@ -86,7 +86,7 @@ CPIC source.
 
 ## Format
 
-`questions.jsonl` holds one question per line:
+`questions_with_gt.jsonl` holds one question and its GT per line:
 
 | Field | Content |
 |---|---|
